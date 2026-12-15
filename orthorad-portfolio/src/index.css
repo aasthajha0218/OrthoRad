@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme variables ─────────────────────────────────────────── */
+:root,
+html.dark {
+  --bg-base: #020917;
+  --bg-surface: #040d1f;
+  --bg-raised: #071428;
+  --bg-hover: #0a1d38;
+  --border: rgba(14, 165, 233, 0.12);
+  --border-strong: rgba(14, 165, 233, 0.25);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --accent: #0ea5e9;
+  --accent-light: #38bdf8;
+  --accent-pale: #7dd3fc;
+  --glass-bg: rgba(14, 165, 233, 0.04);
+  --glass-strong: rgba(7, 20, 40, 0.80);
+  --grid-line: rgba(14, 165, 233, 0.04);
+  --dot-color: rgba(14, 165, 233, 0.15);
+  --tag-bg: rgba(14, 165, 233, 0.08);
+  --tag-border: rgba(14, 165, 233, 0.20);
+  --tag-text: #7dd3fc;
+  --code-bg: rgba(2, 9, 23, 0.90);
+  --scrollbar-bg: #020917;
+  --scan-color: #0ea5e9;
+}
+
+html.light {
+  --bg-base: #f0f4f8;
+  --bg-surface: #ffffff;
+  --bg-raised: #e8f0f8;
+  --bg-hover: #dce8f5;
+  --border: rgba(14, 100, 180, 0.15);
+  --border-strong: rgba(14, 100, 180, 0.30);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent: #0369a1;
+  --accent-light: #0284c7;
+  --accent-pale: #0ea5e9;
+  --glass-bg: rgba(255, 255, 255, 0.70);
+  --glass-strong: rgba(240, 244, 248, 0.92);
+  --grid-line: rgba(14, 100, 180, 0.06);
+  --dot-color: rgba(14, 100, 180, 0.12);
+  --tag-bg: rgba(14, 100, 180, 0.08);
+  --tag-border: rgba(14, 100, 180, 0.20);
+  --tag-text: #0369a1;
+  --code-bg: rgba(226, 236, 248, 0.90);
+  --scrollbar-bg: #e2ecf7;
+  --scan-color: #0284c7;
+}
+
+/* ─── Base ────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+/* ─── Utilities ───────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.glass-strong {
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+}
+
+.section-sep {
+  border-top: 1px solid var(--border);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-pale) 60%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light .gradient-text {
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 60%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, var(--accent-pale) 0%, var(--accent-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Grid / dot backgrounds ──────────────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dots {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ─── Tag ─────────────────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--tag-text);
+}
+
+/* ─── Nav ─────────────────────────────────────────────────────── */
+.nav-link {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: var(--accent-light);
+}
+
+/* ─── Section label ───────────────────────────────────────────── */
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ─── Metric card ─────────────────────────────────────────────── */
+.metric-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.metric-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+/* ─── Code block ──────────────────────────────────────────────── */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent-pale);
+  line-height: 1.6;
+}
+
+html.light .code-block {
+  color: #0369a1;
+}
+
+/* ─── Disclaimer ──────────────────────────────────────────────── */
+.disclaimer {
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.20);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #d97706;
+  font-size: 0.8rem;
+}
+
+html.light .disclaimer {
+  background: rgba(245, 158, 11, 0.08);
+  color: #92400e;
+}
+
+/* ─── Scan line ───────────────────────────────────────────────── */
+@keyframes scanLine {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--scan-color), transparent);
+  animation: scanLine 4s linear infinite;
+  pointer-events: none;
+}
+
+/* ─── Smooth theme transition on all elements ─────────────────── */
+*,
+*::before,
+*::after {
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+/* ─── Light-mode overrides for hard-coded dark Tailwind classes ─ */
+
+html.light .bg-navy-950 {
+  background-color: var(--bg-base) !important;
+}
+
+html.light .bg-navy-900 {
+  background-color: var(--bg-surface) !important;
+}
+
+html.light .bg-navy-800\/30,
+html.light .bg-navy-800\/40 {
+  background-color: rgba(220, 232, 245, 0.5) !important;
+}
+
+html.light .bg-navy-800\/60 {
+  background-color: rgba(220, 232, 245, 0.7) !important;
+}
+
+html.light .bg-navy-950\/60 {
+  background-color: rgba(230, 240, 250, 0.8) !important;
+}
+
+html.light .text-white {
+  color: var(--text-primary) !important;
+}
+
+html.light .text-slate-300 {
+  color: var(--text-primary) !important;
+}
+
+html.light .text-slate-400 {
+  color: var(--text-secondary) !important;
+}
+
+html.light .text-slate-500 {
+  color: var(--text-muted) !important;
+}
+
+html.light .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.light .text-electric-400 {
+  color: var(--accent-light) !important;
+}
+
+html.light .text-electric-300 {
+  color: var(--accent-pale) !important;
+}
+
+html.light .glass {
+  background: var(--glass-bg) !important;
+  border-color: var(--border) !important;
+}
+
+html.light .glass-strong {
+  background: var(--glass-strong) !important;
+  border-color: var(--border-strong) !important;
+}
+
+html.light .metric-card {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border-color: var(--border) !important;
+}
+
+html.light .border-white\/5 {
+  border-color: rgba(14, 100, 180, 0.08) !important;
+}
+
+html.light .border-white\/10 {
+  border-color: rgba(14, 100, 180, 0.12) !important;
+}
+
+html.light .code-block {
+  background: rgba(226, 236, 248, 0.9) !important;
+  border-color: var(--border) !important;
+  color: #0369a1 !important;
+}
